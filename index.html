@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz 7 Meses ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:linear-gradient(135deg,#ff6b81,#ff8fab,#ffc2d1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.contenedor{
+    position:relative;
+    width:100%;
+    height:100vh;
+}
+
+/* Corazones */
+.corazon{
+    position:absolute;
+    color:white;
+    font-size:25px;
+    animation:flotar linear infinite;
+}
+
+@keyframes flotar{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* Mensaje */
+.mensaje{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    z-index:1;
+    opacity:0;
+    transition:1.5s;
+}
+
+.mensaje h1{
+    font-size:4rem;
+    text-shadow:0 0 15px rgba(255,255,255,.8);
+}
+
+.mensaje p{
+    margin-top:20px;
+    font-size:1.4rem;
+    max-width:800px;
+    line-height:1.7;
+}
+
+/* Cortinas */
+.cortina{
+    position:absolute;
+    top:0;
+    width:50%;
+    height:100%;
+    background:linear-gradient(to right,#8b0000,#b22222,#8b0000);
+    z-index:5;
+    transition:2s;
+    cursor:pointer;
+}
+
+.izquierda{
+    left:0;
+    border-right:4px solid gold;
+}
+
+.derecha{
+    right:0;
+    border-left:4px solid gold;
+}
+
+.cortina::before{
+    content:"";
+    position:absolute;
+    top:0;
+    width:100%;
+    height:100%;
+    background:
+    repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,.15),
+    rgba(255,255,255,.15) 10px,
+    transparent 10px,
+    transparent 20px);
+}
+
+.boton{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:10;
+    background:white;
+    color:#c2185b;
+    border:none;
+    padding:15px 35px;
+    border-radius:50px;
+    font-size:1.2rem;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,255,255,.8);
+    transition:.3s;
+}
+
+.boton:hover{
+    transform:translate(-50%,-50%) scale(1.05);
+}
+
+.abierta .izquierda{
+    transform:translateX(-100%);
+}
+
+.abierta .derecha{
+    transform:translateX(100%);
+}
+
+.abierta .mensaje{
+    opacity:1;
+}
+
+.abierta .boton{
+    display:none;
+}
+
+.firma{
+    margin-top:30px;
+    font-size:1.2rem;
+    font-style:italic;
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor" id="escena">
+
+    <div class="mensaje">
+        <h1>❤️ Feliz 7 Meses Mi Reina ❤️</h1>
+
+        <p>
+            Hoy celebramos siete meses maravillosos llenos de amor,
+            sonrisas, recuerdos inolvidables y momentos que han hecho
+            que cada día a tu lado sea especial. Gracias por acompañarme,
+            apoyarme y regalarme tantas razones para sonreír.
+            Espero que este sea solo uno de muchos meses más que
+            compartiremos juntos.
+        </p>
+
+        <div class="firma">
+            Te amo muchísimo ❤️
+        </div>
+    </div>
+
+    <div class="cortina izquierda"></div>
+    <div class="cortina derecha"></div>
+
+    <button class="boton" onclick="abrirCortinas()">
+        Abrir mi sorpresa ❤️
+    </button>
+
+</div>
+
+<script>
+
+function abrirCortinas(){
+    document.getElementById("escena").classList.add("abierta");
+}
+
+/* Crear corazones */
+for(let i=0;i<50;i++){
+
+    let corazon=document.createElement("div");
+    corazon.classList.add("corazon");
+
+    corazon.innerHTML="❤";
+
+    corazon.style.left=Math.random()*100+"%";
+    corazon.style.fontSize=(15+Math.random()*35)+"px";
+    corazon.style.animationDuration=(5+Math.random()*10)+"s";
+    corazon.style.animationDelay=Math.random()*5+"s";
+
+    document.body.appendChild(corazon);
+}
+
+</script>
+
+</body>
+</html>
